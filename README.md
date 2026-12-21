@@ -5,15 +5,15 @@
  ![Profile Views](https://komarev.com/ghpvc/?username=wwwkr&color=brightgreen)
 [![Velog's GitHub stats](https://velog-readme-stats.vercel.app/api/badge?name=Blog)](https://velog.io/@wwwkr) 
 
-![Top Langs](https://github-readme-stats-indol-omega-50.vercel.app/api/top-langs/?username=wwwkr&layout=compact)
+![Top Langs](./cards/top-langs.svg)
 
 
-![GitHub Stats](https://github-readme-stats-indol-omega-50.vercel.app/api?username=wwwkr&show_icons=true&theme=radical)
+![GitHub Stats](./cards/stats.svg)
 
 
 ![GitHub Streak](https://github-readme-streak-stats-olive.vercel.app/?user=wwwkr)
 
 
-![Trophy](https://github-profile-trophy-one-jet.vercel.app/?username=wwwkr&rank=SSS,SS,S,AAA,AA,A,B,C)
+![Trophy](./cards/trophy.svg)
 
-![Activity Graph](https://github-readme-activity-graph-lime-two.vercel.app/graph?username=wwwkr&theme=react-dark)
+![Activity Graph](./cards/activity.svg)

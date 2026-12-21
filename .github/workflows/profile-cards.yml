@@ -1,0 +1,71 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "0 15 * * *" # 매일 00:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout github-readme-stats (원작, 고정 커밋)
+        uses: actions/checkout@v4
+        with:
+          repository: anuraghazra/github-readme-stats
+          ref: d650a91e4535387e8d9c67a90e8dbaa557d29ed4
+          path: _src/stats
+
+      - name: Checkout github-profile-trophy (내 포크)
+        uses: actions/checkout@v4
+        with:
+          repository: wwwkr/github-profile-trophy
+          token: ${{ secrets.GH_PAT }}
+          path: _src/trophy
+
+      - name: Checkout github-readme-activity-graph (내 포크)
+        uses: actions/checkout@v4
+        with:
+          repository: wwwkr/github-readme-activity-graph
+          token: ${{ secrets.GH_PAT }}
+          path: _src/graph
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install
+        run: |
+          (cd _src/stats && npm ci --ignore-scripts)
+          (cd _src/graph && npm ci --ignore-scripts && npx tsc)
+
+      - name: Generate cards
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          STATS_DIR: ${{ github.workspace }}/_src/stats
+          TROPHY_DIR: ${{ github.workspace }}/_src/trophy
+          GRAPH_DIR: ${{ github.workspace }}/_src/graph
+        run: bash scripts/generate-cards.sh
+
+      - name: Commit
+        if: always()
+        run: |
+          git add cards
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: 프로필 카드 갱신"
+          git push
